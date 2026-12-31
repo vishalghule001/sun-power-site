@@ -9,7 +9,15 @@
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("sp-theme")||"light"}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@700;800&family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/products.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
   <header class="nav">
@@ -99,16 +107,28 @@
     <strong data-i18n="brand"></strong>
     <div class="row">
       <a href="#home" data-i18n="home"></a><a href="#products" data-i18n="products"></a><a href="#why" data-i18n="why"></a><a href="#contact" data-i18n="contact"></a>
-      <a id="insta" target="_blank" rel="noopener noreferrer" data-i18n="instagram"></a>
+      <a data-insta target="_blank" rel="noopener noreferrer" data-i18n="instagram"></a>
       <button type="button" class="link" data-wa data-i18n="whatsapp"></button>
     </div>
     <p id="copy"></p>
   </footer>
 
-  <button type="button" class="fab" data-wa data-aria="waCta"><span data-i18n="whatsapp"></span></button>
+  <div class="fabs">
+    <a class="fab" data-insta data-aria="instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+    <button type="button" class="fab" data-wa data-aria="waCta"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></button>
+  </div>
 
-  <script src="js/data.js"></script>
-  <script src="js/lang.js"></script>
+  <script src="js/data/business.js"></script>
+  <script src="js/data/products.js"></script>
+  <script src="js/i18n/en.js"></script>
+  <script src="js/i18n/hi.js"></script>
+  <script src="js/i18n/mr.js"></script>
+  <script src="js/core/helpers.js"></script>
+  <script src="js/modules/products.js"></script>
+  <script src="js/modules/showcase.js"></script>
+  <script src="js/core/render.js"></script>
+  <script src="js/modules/contact.js"></script>
+  <script src="js/modules/navigation.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
