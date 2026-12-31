@@ -1,6 +1,35 @@
 /* File: css/style.css */
-:root{--bg:#f4faf6;--card:#fff;--text:#08261c;--muted:#4b6359;--line:#d8e8df;--brand:#0b7a4b;--deep:#06291e;--sun:#ffb000;--lime:#b7f34a;--err:#b91c1c;color-scheme:light}
-:root[data-theme="dark"]{--bg:#06140f;--card:#0d221a;--text:#eaf7ef;--muted:#9dbbac;--line:#1d3d30;--brand:#4ade80;--err:#f87171;color-scheme:dark}
+:root {
+  --bg: #0b1120;
+  --bg-secondary: #111827;
+  --surface: #1e293b;
+  --surface-hover: #273549;
+
+  --primary: #f59e0b;        
+  --primary-hover: #d97706;
+  --primary-glow: rgba(245, 158, 11, 0.25);
+  --accent: #0ea5e9;         /* Electric Blue */
+  --accent-hover: #0284c7;
+
+  /* Text & Borders */
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: #334155;
+}
+
+/* If your file has a light theme block, update its accents too */
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --bg-secondary: #ffffff;
+  --surface: #ffffff;
+  --surface-hover: #f1f5f9;
+  --primary: #d97706;
+  --primary-hover: #b45309;
+  --accent: #0284c7;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{background:var(--bg);color:var(--text);font:400 1.05rem/1.65 Mukta,system-ui,sans-serif;overflow-x:hidden}
