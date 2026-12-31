@@ -1,35 +1,54 @@
 /* File: css/style.css */
 :root {
+  /* Backgrounds */
   --bg: #0b1120;
   --bg-secondary: #111827;
+  --card: #1e293b;
   --surface: #1e293b;
   --surface-hover: #273549;
+  --deep: #0f172a;           /* Deep Navy for showcase, ticker, reasons & footer */
 
-  --primary: #f59e0b;        
+  /* Brand Accents (Solar Gold & Electric Blue - Zero Green) */
+  --sun: #f59e0b;            /* Solar Gold / Amber */
+  --primary: #f59e0b;
   --primary-hover: #d97706;
   --primary-glow: rgba(245, 158, 11, 0.25);
-  --accent: #0ea5e9;         /* Electric Blue */
+  --brand: #0ea5e9;          /* Electric Blue */
+  --accent: #0ea5e9;
   --accent-hover: #0284c7;
+  --lime: #38bdf8;           /* Replaced green/lime with Sky Blue */
 
   /* Text & Borders */
   --text: #f8fafc;
+  --muted: #94a3b8;
   --text-muted: #94a3b8;
+  --line: #334155;
   --border: #334155;
+  --err: #ef4444;
 }
 
-/* If your file has a light theme block, update its accents too */
+/* Light Theme */
 [data-theme="light"] {
   --bg: #f8fafc;
   --bg-secondary: #ffffff;
+  --card: #ffffff;
   --surface: #ffffff;
   --surface-hover: #f1f5f9;
+  --deep: #0f172a;
+  --sun: #f59e0b;
   --primary: #d97706;
   --primary-hover: #b45309;
+  --brand: #0284c7;
   --accent: #0284c7;
+  --lime: #38bdf8;
   --text: #0f172a;
+  --muted: #475569;
   --text-muted: #475569;
+  --line: #e2e8f0;
   --border: #e2e8f0;
+  --err: #dc2626;
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{background:var(--bg);color:var(--text);font:400 1.05rem/1.65 Mukta,system-ui,sans-serif;overflow-x:hidden}
@@ -46,7 +65,7 @@ button{cursor:pointer}
 .sun{flex:none;width:28px;height:28px;border-radius:50%;background:conic-gradient(var(--sun),#ff6a00,var(--sun));animation:spin 8s linear infinite}
 nav{display:flex;gap:.3rem}
 nav a{padding:.25rem .9rem;border-radius:99px;transition:.25s}
-nav a.active,nav a:hover{background:var(--deep);color:#fff}
+nav a.active,nav a:hover{background:var(--brand);color:#fff}
 .tools,.langs{display:flex;gap:.4rem}
 .langs{gap:0;border:1px solid var(--line);border-radius:99px;overflow:hidden}
 .langs button{background:none;border:0;padding:.2rem .65rem}
@@ -57,7 +76,7 @@ nav a.active,nav a:hover{background:var(--deep);color:#fff}
 section{max-width:1200px;margin:auto;padding:5rem 4vw}
 h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.15;background:linear-gradient(100deg,var(--text) 40%,var(--brand),var(--sun),var(--text) 85%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s ease-in-out infinite alternate}
 h2{font-size:clamp(2rem,4vw,3rem);line-height:1.25;margin-bottom:1.8rem}
-h2::after{content:"";display:block;width:70px;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--sun),var(--lime))}
+h2::after{content:"";display:block;width:70px;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--sun),var(--brand))}
 
 .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center;min-height:82vh}
 .hero>div:first-child{animation:rise .8s both}
@@ -70,8 +89,8 @@ h2::after{content:"";display:block;width:70px;height:6px;border-radius:9px;backg
 .trust::before{content:"★ ";color:var(--sun)}
 
 /* Product showcase slider */
-.show{min-width:0;background:var(--deep);color:#fff;border-radius:32px;padding:1.2rem;text-align:center;position:relative;isolation:isolate}
-.show::before{content:"";position:absolute;inset:-30px;z-index:-1;background:radial-gradient(circle at 80% 10%,var(--sun),transparent 45%),radial-gradient(circle at 10% 90%,var(--lime),transparent 45%);filter:blur(30px);opacity:.55;animation:glow 5s ease-in-out infinite alternate}
+.show{min-width:0;background:var(--deep);color:#fff;border:1px solid var(--line);border-radius:32px;padding:1.2rem;text-align:center;position:relative;isolation:isolate}
+.show::before{content:"";position:absolute;inset:-30px;z-index:-1;background:radial-gradient(circle at 80% 10%,var(--sun),transparent 45%),radial-gradient(circle at 10% 90%,var(--brand),transparent 45%);filter:blur(30px);opacity:.45;animation:glow 5s ease-in-out infinite alternate}
 .show img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:22px}
 .show img.in{animation:pop .6s both}
 .show p{font-weight:800;margin:.6rem 0}
@@ -79,14 +98,14 @@ h2::after{content:"";display:block;width:70px;height:6px;border-radius:9px;backg
 #dots button{width:12px;height:12px;border:0;border-radius:9px;background:#ffffff66;transition:width .3s}
 #dots button[aria-current="true"]{width:34px;background:var(--sun)}
 
-.ticker{background:var(--deep);color:var(--lime);overflow:hidden;padding:.8rem 0;transform:rotate(-1.2deg) scale(1.02)}
+.ticker{background:var(--deep);color:var(--brand);border-block:1px solid var(--line);overflow:hidden;padding:.8rem 0;transform:rotate(-1.2deg) scale(1.02)}
 .ticker>div{display:flex;width:max-content;animation:move 28s linear infinite}
 .ticker span{font-weight:800;padding:0 1.5rem;white-space:nowrap}
 .ticker span::after{content:"✦";color:var(--sun);margin-left:3rem}
 
 #filters{margin-bottom:1.8rem}
 .pill{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:.35rem 1.2rem;transition:.25s}
-.pill[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:600}
+.pill[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.3rem}
 .card{display:flex;flex-direction:column;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:1rem;transition:transform .35s,box-shadow .35s;animation:rise .5s both}
 .card:hover{transform:translateY(-8px);box-shadow:0 24px 40px -24px var(--brand)}
@@ -100,9 +119,9 @@ h2::after{content:"";display:block;width:70px;height:6px;border-radius:9px;backg
 #models h4{font-size:1.6rem;color:var(--brand)}
 
 .reasons{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
-.reasons div{background:var(--deep);color:#fff;border-radius:24px;padding:1.5rem;transition:transform .3s}
+.reasons div{background:var(--deep);color:#fff;border:1px solid var(--line);border-radius:24px;padding:1.5rem;transition:transform .3s}
 .reasons div:hover{transform:rotate(-2deg) scale(1.03)}
-.reasons h3{color:var(--lime);line-height:1.3;margin-bottom:.5rem}
+.reasons h3{color:var(--sun);line-height:1.3;margin-bottom:.5rem}
 
 .split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
 .split>*{min-width:0}
@@ -116,21 +135,21 @@ input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--lin
 [aria-invalid="true"]{border-color:var(--err)}
 small{color:var(--err);min-height:1.5em}
 
-footer{background:var(--deep);color:#fff;padding:3rem 4vw 6rem;display:grid;gap:1rem;justify-items:center;text-align:center}
-footer strong{font:800 clamp(1.5rem,4vw,2.6rem)/1.3 "Anek Devanagari",sans-serif;color:var(--lime)}
+footer{background:var(--deep);color:#fff;border-top:1px solid var(--line);padding:3rem 4vw 6rem;display:grid;gap:1rem;justify-items:center;text-align:center}
+footer strong{font:800 clamp(1.5rem,4vw,2.6rem)/1.3 "Anek Devanagari",sans-serif;color:var(--sun)}
 footer .row{justify-content:center;gap:1.2rem}
 .link{background:none;border:0}
 #copy{opacity:.7;font-size:.9rem}
 
-.fab{position:fixed;right:16px;bottom:16px;z-index:9;background:#128c4a;color:#fff;border:0;border-radius:99px;padding:.7rem 1.3rem;font-weight:800;animation:pulse 2.2s infinite}
+.fab{position:fixed;right:16px;bottom:16px;z-index:9;background:var(--brand);color:#fff;border:0;border-radius:99px;padding:.7rem 1.3rem;font-weight:800;animation:pulse 2.2s infinite}
 
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes shine{to{background-position:100% 0}}
 @keyframes rise{from{opacity:0;transform:translateY(30px)}}
 @keyframes pop{from{opacity:0;transform:scale(.9)}}
-@keyframes glow{to{opacity:.9;transform:scale(1.05)}}
+@keyframes glow{to{opacity:.75;transform:scale(1.05)}}
 @keyframes move{to{transform:translateX(-50%)}}
-@keyframes pulse{0%{box-shadow:0 0 0 0 #128c4a99}100%{box-shadow:0 0 0 16px #128c4a00}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(14,165,233,0.6)}100%{box-shadow:0 0 0 16px rgba(14,165,233,0)}}
 @supports (animation-timeline:view()){
   h2,.reasons,.split{animation:rise both;animation-timeline:view();animation-range:entry 0% entry 35%}
 }
