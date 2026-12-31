@@ -1,0 +1,114 @@
+<!-- File: index.html -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="">
+  <title>Sun Power</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("sp-theme")||"light"}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@700;800&family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#home"><span class="sun" aria-hidden="true"></span><span data-i18n="brand"></span></a>
+    <nav id="menu">
+      <a href="#home" data-i18n="home"></a>
+      <a href="#products" data-i18n="products"></a>
+      <a href="#why" data-i18n="why"></a>
+      <a href="#contact" data-i18n="contact"></a>
+    </nav>
+    <div class="tools">
+      <div class="langs">
+        <button type="button" data-lang="en" lang="en">EN</button>
+        <button type="button" data-lang="hi" lang="hi">हिं</button>
+        <button type="button" data-lang="mr" lang="mr">म</button>
+      </div>
+      <button type="button" id="theme" class="icon" data-aria="theme">◐</button>
+      <button type="button" id="burger" class="icon" data-aria="menu" aria-expanded="false" aria-controls="menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div>
+        <h1 data-i18n="heroTitle"></h1>
+        <p class="lead" data-i18n="heroText"></p>
+        <div class="row">
+          <button type="button" class="btn" data-wa data-i18n="waCta"></button>
+          <a class="btn ghost" data-tel data-i18n="callCta"></a>
+        </div>
+        <p class="trust" data-i18n="trust"></p>
+      </div>
+      <div class="show">
+        <img id="slideImg" alt="">
+        <p id="slideName"></p>
+        <div id="dots"></div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+
+    <section id="products">
+      <h2 data-i18n="productsTitle"></h2>
+      <div id="filters" class="row"></div>
+      <div id="grid" class="grid"></div>
+      <div id="models">
+        <h3 data-i18n="modelsTitle"></h3>
+        <div id="modelGrid" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="why">
+      <h2 data-i18n="whyTitle"></h2>
+      <div id="reasons" class="reasons"></div>
+    </section>
+
+    <section id="contact">
+      <h2 data-i18n="contactTitle"></h2>
+      <div class="split">
+        <div>
+          <dl id="info"></dl>
+          <a class="btn ghost" id="mapLink" target="_blank" rel="noopener noreferrer" data-i18n="openMap"></a>
+          <iframe id="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <form id="form" novalidate>
+          <label for="name" data-i18n="fName"></label>
+          <input id="name" autocomplete="name" data-ph="phName" aria-describedby="name-err">
+          <small id="name-err"></small>
+          <label for="mobile" data-i18n="fMobile"></label>
+          <input id="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" data-ph="phMobile" aria-describedby="mobile-err">
+          <small id="mobile-err"></small>
+          <label for="email" data-i18n="fEmail"></label>
+          <input id="email" type="email" autocomplete="email" data-ph="phEmail" aria-describedby="email-err">
+          <small id="email-err"></small>
+          <label for="product" data-i18n="fProduct"></label>
+          <select id="product" aria-describedby="product-err"></select>
+          <small id="product-err"></small>
+          <label for="message" data-i18n="fMessage"></label>
+          <textarea id="message" rows="4" data-ph="phMessage"></textarea>
+          <button class="btn" data-i18n="send"></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong data-i18n="brand"></strong>
+    <div class="row">
+      <a href="#home" data-i18n="home"></a><a href="#products" data-i18n="products"></a><a href="#why" data-i18n="why"></a><a href="#contact" data-i18n="contact"></a>
+      <a id="insta" target="_blank" rel="noopener noreferrer" data-i18n="instagram"></a>
+      <button type="button" class="link" data-wa data-i18n="whatsapp"></button>
+    </div>
+    <p id="copy"></p>
+  </footer>
+
+  <button type="button" class="fab" data-wa data-aria="waCta"><span data-i18n="whatsapp"></span></button>
+
+  <script src="js/data.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
