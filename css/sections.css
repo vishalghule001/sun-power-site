@@ -1,0 +1,17 @@
+/* File: css/sections.css */
+.reasons{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.reasons div{background:var(--deep);color:#fff;border:1px solid var(--line);border-radius:24px;padding:1.5rem;transition:transform .3s}
+.reasons div:hover{transform:rotate(-2deg) scale(1.03)}
+.reasons h3{color:var(--sun);line-height:1.3;margin-bottom:.5rem}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.split>*{min-width:0}
+dl div{border-bottom:1px solid var(--line);padding:.55rem 0}
+dt{color:var(--muted);font-size:.9rem}
+dd{overflow-wrap:anywhere}
+#mapLink{margin:1.2rem 0}
+iframe{display:block;width:100%;height:300px;border:0;border-radius:24px}
+form{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:1.6rem;box-shadow:0 30px 50px -35px #0008}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:.6rem .9rem}
+[aria-invalid="true"]{border-color:var(--err)}
+small{color:var(--err);min-height:1.5em}

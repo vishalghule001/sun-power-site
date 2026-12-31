@@ -1,0 +1,11 @@
+/* File: css/animations.css */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shine{to{background-position:100% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+@keyframes glow{to{opacity:.75;transform:scale(1.05)}}
+@keyframes move{to{transform:translateX(-50%)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(14,165,233,.6)}100%{box-shadow:0 0 0 16px rgba(14,165,233,0)}}
+@supports (animation-timeline:view()){
+  h2,.reasons,.split{animation:rise both;animation-timeline:view();animation-range:entry 0% entry 35%}
+}

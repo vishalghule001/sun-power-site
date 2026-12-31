@@ -1,0 +1,13 @@
+/* File: css/navbar.css */
+.nav{position:sticky;top:10px;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:1200px;margin:10px auto 0;width:calc(100% - 20px);padding:.6rem 1.1rem;border-radius:99px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 10px 30px -18px #0007}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:800;line-height:1.2}
+.sun{flex:none;width:28px;height:28px;border-radius:50%;background:conic-gradient(var(--sun),#ff6a00,var(--sun));animation:spin 8s linear infinite}
+nav{display:flex;gap:.3rem}
+nav a{padding:.25rem .9rem;border-radius:99px;transition:.25s}
+nav a.active,nav a:hover{background:var(--brand);color:#fff}
+.tools,.langs{display:flex;gap:.4rem}
+.langs{gap:0;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.langs button{background:none;border:0;padding:.2rem .65rem}
+.langs button[aria-pressed="true"]{background:var(--sun);color:#1b1400;font-weight:800}
+.icon{background:none;border:1px solid var(--line);border-radius:50%;width:36px;height:36px}
+#burger{display:none}

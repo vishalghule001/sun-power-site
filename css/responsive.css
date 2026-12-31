@@ -1,0 +1,16 @@
+/* File: css/responsive.css */
+@media(max-width:1050px){
+  #burger{display:block}
+  nav{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;background:var(--card);padding:1rem;border:1px solid var(--line);border-radius:24px}
+  nav.open{display:flex}
+  .reasons{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){.hero,.split{grid-template-columns:1fr}}
+@media(max-width:480px){
+  .brand{font-size:.8rem}
+  .sun{display:none}
+  .nav{gap:.4rem;padding-inline:.7rem}
+  .langs button{padding:.2rem .4rem}
+  .reasons{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}

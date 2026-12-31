@@ -1,0 +1,25 @@
+/* File: css/base.css */
+:root {
+  --bg:#0b1120; --bg-secondary:#111827; --card:#1e293b; --surface:#1e293b; --surface-hover:#273549; --deep:#0f172a;
+  --sun:#f59e0b; --primary:#f59e0b; --primary-hover:#d97706; --primary-glow:rgba(245,158,11,.25);
+  --brand:#0ea5e9; --accent:#0ea5e9; --accent-hover:#0284c7; --lime:#38bdf8;
+  --text:#f8fafc; --muted:#94a3b8; --text-muted:#94a3b8; --line:#334155; --border:#334155; --err:#ef4444;
+  color-scheme:dark;
+}
+[data-theme="light"] {
+  --bg:#f8fafc; --bg-secondary:#fff; --card:#fff; --surface:#fff; --surface-hover:#f1f5f9; --deep:#0f172a;
+  --sun:#f59e0b; --primary:#d97706; --primary-hover:#b45309; --brand:#0284c7; --accent:#0284c7; --lime:#38bdf8;
+  --text:#0f172a; --muted:#475569; --text-muted:#475569; --line:#e2e8f0; --border:#e2e8f0; --err:#dc2626;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--text);font:400 1.05rem/1.65 Mukta,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,h4,.brand{font-family:"Anek Devanagari",Mukta,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* Floating glass navbar */
